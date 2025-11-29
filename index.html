@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 P5.js 포트폴리오</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; text-align: center; }
+        h1 { color: #333; margin-bottom: 40px; }
+        h2 { color: #555; border-bottom: 2px solid #ddd; padding-bottom: 10px; margin-top: 50px; display: inline-block; }
+        
+        /* 레이아웃 컨테이너 */
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        /* 개별 작품 카드 스타일 */
+        .card {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 420px; /* 캔버스 크기에 맞춰 조절 */
+        }
+        
+        iframe {
+            width: 400px;
+            height: 500px; /* 과제 중 가장 큰 높이에 맞춤 */
+            border: 1px solid #eee;
+            overflow: hidden;
+        }
+
+        .desc { font-size: 14px; color: #666; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>🎨 P5.js Creative Coding Portfolio</h1>
+
+    <h2>Group A: Generative Art (추상과 패턴)</h2>
+    <div class="container">
+        <div class="card">
+            <h3>[과제 1] 정적 추상화</h3>
+            <iframe src="sketch1.html" scrolling="no"></iframe>
+            <div class="desc">랜덤 함수를 이용한 기하학적 패턴</div>
+        </div>
+
+        <div class="card">
+            <h3>[과제 4] 동적 애니메이션</h3>
+            <iframe src="sketch4.html" scrolling="no"></iframe>
+            <div class="desc">HSB 색상 변화와 움직임이 있는 아트</div>
+        </div>
+    </div>
+
+    <h2>Group B: Character & Interaction (캐릭터)</h2>
+    <div class="container">
+        <div class="card">
+            <h3>[과제 2] 캐릭터 드로잉</h3>
+            <iframe src="sketch2.html" scrolling="no"></iframe>
+            <div class="desc">좌표를 활용한 정적 캐릭터 디자인</div>
+        </div>
+
+        <div class="card">
+            <h3>[과제 3] 인터랙티브 캐릭터</h3>
+            <iframe src="sketch3.html" scrolling="no"></iframe>
+            <div class="desc">키보드/마우스 반응형 캐릭터 (점프: Space)</div>
+        </div>
+    </div>
+
+    <footer style="margin-top: 50px; color: #aaa; font-size: 12px;">
+        Created with P5.js & AI Assistant
+    </footer>
+
+</body>
+</html>

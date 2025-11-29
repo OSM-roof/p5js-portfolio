@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>P5.js Sketch</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0; }
+        canvas { box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <script>
+    
+    let num_shapes = 300;
+let shapes_data = [];
+let start_color_scheme;
+let end_color_scheme;
+let color_blend_amount = 0;
+let recording = false;
+
+function setup() {
+  createCanvas(400, 400);
+  colorMode(HSB, 360, 100, 100, 100);
+
+  for (let i = 0; i < num_shapes; i = i + 1) {
+    let x_rand = random(width);
+    let y_rand = random(height);
+    let size_rand = random(20, 60);
+    let type_rand = floor(random(3));
+
+    let hue = random(0, 360);
+    let saturation = random(30, 70);
+    let brightness = random(70, 90);
+    let alpha = random(50, 90);
+
+    shapes_data[i] = {
+      x: x_rand,
+      y: y_rand,
+      size: size_rand,
+      type: type_rand,
+      original_hue: hue,
+      original_saturation: saturation,
+      original_brightness: brightness,
+      original_alpha: alpha
+    };
+  }
+
+  start_color_scheme = {
+    hue_offset: random(360),
+    sat_factor: random(0.5, 1.5),
+    bright_factor: random(0.5, 1.5)
+  };
+  end_color_scheme = {
+    hue_offset: random(360),
+    sat_factor: random(0.5, 1.5),
+    bright_factor: random(0.5, 1.5)
+  };
+}
+
+function draw() {
+  background(260, 20, 95, 10);
+
+  let current_time = millis() / 1000;
+  color_blend_amount = (sin(current_time * 0.05) + 1) / 2;
+
+  if (color_blend_amount > 0.99 && !recording) {
+    start_color_scheme = end_color_scheme;
+    end_color_scheme = {
+      hue_offset: random(360),
+      sat_factor: random(0.5, 1.5),
+      bright_factor: random(0.5, 1.5)
+    };
+  }
+
+  noStroke();
+
+  for (let i = 0; i < num_shapes; i = i + 1) {
+    let shape_data = shapes_data[i];
+
+    let seed_value = i * 0.05;
+
+    let shake_x = sin(frameCount * 0.03 + seed_value) * 5;
+    let shake_y = cos(frameCount * 0.04 + seed_value) * 5;
+
+    let animated_x = shape_data.x + shake_x;
+    let animated_y = shape_data.y + shake_y;
+
+    let size_pulse = (sin(frameCount * 0.02 + seed_value * 0.1) + 1) * 0.2 + 0.8;
+    let animated_size = shape_data.size * size_pulse;
+
+    let current_hue_offset = lerp(start_color_scheme.hue_offset, end_color_scheme.hue_offset, color_blend_amount);
+    let current_sat_factor = lerp(start_color_scheme.sat_factor, end_color_scheme.sat_factor, color_blend_amount);
+    let current_bright_factor = lerp(start_color_scheme.bright_factor, end_color_scheme.bright_factor, color_blend_amount);
+
+    let final_hue = (shape_data.original_hue + current_hue_offset) % 360;
+    let final_saturation = constrain(shape_data.original_saturation * current_sat_factor, 0, 100);
+    let final_brightness = constrain(shape_data.original_brightness * current_bright_factor, 0, 100);
+
+    let final_color = color(final_hue, final_saturation, final_brightness, shape_data.original_alpha);
+    fill(final_color);
+
+    if (shape_data.type == 0) {
+      ellipse(animated_x, animated_y, animated_size, animated_size);
+    } else if (shape_data.type == 1) {
+      rectMode(CENTER);
+      rect(animated_x, animated_y, animated_size, animated_size);
+    } else {
+      triangle(
+        animated_x, animated_y - animated_size / 2,
+        animated_x - animated_size / 2, animated_y + animated_size / 2,
+        animated_x + animated_size / 2, animated_y + animated_size / 2
+      );
+    }
+  }
+
+  if (recording) {
+    if (frameCount % 60 == 0) {
+      console.log("녹화 중... " + floor(frameCount / 60) + "초");
+    }
+  }
+}
+
+function keyPressed() {
+  if (key === 'g' || key === 'G') {
+    if (!recording) {
+      saveGif('animated_abstract_art.gif', 10);
+      recording = true;
+      console.log("GIF 녹화 시작! 10초 동안 애니메이션을 감상하세요.");
+    } else {
+      console.log("이미 녹화 중입니다.");
+    }
+  }
+}
+
+    </script>
+</body>
+</html>

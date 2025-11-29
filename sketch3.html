@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>P5.js Sketch</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0; }
+        canvas { box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <script>
+    
+    let charY = 0;
+let velocityY = 0;
+let gravity = 0.5;
+let isJumping = false;
+
+let isBlinking = false;
+let blinkTimer = 0;
+
+let eyebrowAngle = 0;
+let isSurprised = false;
+
+let tieColor;
+
+function setup() {
+  createCanvas(400, 500);
+  tieColor = color(30, 60, 130);
+}
+
+function draw() {
+  background(180, 220, 255);
+
+  if (isJumping) {
+    velocityY += gravity;
+    charY += velocityY;
+    if (charY > 0) {
+      charY = 0;
+      velocityY = 0;
+      isJumping = false;
+    }
+  }
+
+  push();
+  translate(0, charY);
+
+  fill(20);
+  stroke(0);
+  strokeWeight(2);
+  rect(width/2 - 100, 310, 200, 200, 20);
+  ellipse(width/2 - 90, 310, 80, 80);
+  ellipse(width/2 + 90, 310, 80, 80);
+
+  fill(255);
+  noStroke();
+  quad(width/2 - 40, 310, width/2 + 40, 310, width/2 + 20, 370, width/2 - 20, 370);
+  fill(tieColor);
+  rect(width/2 - 10, 370, 20, 60);
+
+  fill(255, 224, 189);
+  stroke(0);
+  strokeWeight(2);
+  ellipse(width/2, 220, 160, 200);
+  ellipse(width/2 - 80, 220, 30, 50);
+  ellipse(width/2 + 80, 220, 30, 50);
+
+  fill(20);
+  noStroke();
+  arc(width/2, 180, 170, 140, PI, 0, CHORD);
+  rect(width/2 - 85, 180, 170, 40);
+
+  if (isBlinking) {
+    stroke(0);
+    strokeWeight(2);
+    line(width/2 - 55, 220, width/2 - 15, 220);
+    line(width/2 + 15, 220, width/2 + 55, 220);
+  } else {
+    fill(255);
+    stroke(0);
+    strokeWeight(2);
+    ellipse(width/2 - 35, 220, 40, 25);
+    ellipse(width/2 + 35, 220, 40, 25);
+
+    let pupilOffsetX = map(mouseX, 0, width, -5, 5);
+    let pupilOffsetY = map(mouseY, 0, height, -3, 3);
+
+    fill(50, 80, 120);
+    ellipse(width/2 - 35 + pupilOffsetX, 220 + pupilOffsetY, 15, 15);
+    ellipse(width/2 + 35 + pupilOffsetX, 220 + pupilOffsetY, 15, 15);
+
+    fill(0);
+    ellipse(width/2 - 35 + pupilOffsetX, 220 + pupilOffsetY, 7, 7);
+    ellipse(width/2 + 35 + pupilOffsetX, 220 + pupilOffsetY, 7, 7);
+  }
+
+  if (isBlinking) {
+    blinkTimer--;
+    if (blinkTimer <= 0) {
+      isBlinking = false;
+    }
+  }
+
+  stroke(0);
+  strokeWeight(5);
+  push();
+  translate(width/2 - 35, 197.5);
+  rotate(eyebrowAngle);
+  line(-20, 0, 20, 0);
+  pop();
+
+  push();
+  translate(width/2 + 35, 197.5);
+  rotate(-eyebrowAngle);
+  line(-20, 0, 20, 0);
+  pop();
+
+  stroke(120, 90, 70);
+  strokeWeight(2);
+  line(width/2, 225, width/2, 245);
+
+  if (isSurprised) {
+    fill(50);
+    noStroke();
+    ellipse(width/2, 270, 30, 40);
+  } else {
+    noFill();
+    stroke(200, 80, 80);
+    strokeWeight(3);
+    arc(width/2, 265, 50, 25, 0, PI);
+  }
+
+  pop();
+}
+
+function mousePressed() {
+  isBlinking = true;
+  blinkTimer = 10;
+}
+
+function keyPressed() {
+  if (key === ' ' && !isJumping) {
+    isJumping = true;
+    velocityY = -12;
+  }
+
+  if (key === 'c' || key === 'C') {
+    tieColor = color(random(255), random(255), random(255));
+  }
+
+  if (key === 's' || key === 'S') {
+    isSurprised = !isSurprised;
+    if (isSurprised) {
+      eyebrowAngle = -PI / 8;
+    } else {
+      eyebrowAngle = 0;
+    }
+  }
+
+  if (key === 'g' || key === 'G') {
+    saveGif('interactive_character.gif', 10);
+  }
+}
+
+    </script>
+</body>
+</html>

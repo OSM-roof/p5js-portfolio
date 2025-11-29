@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>P5.js Sketch</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f0f0; }
+        canvas { box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <script>
+    
+    function setup() {
+
+  createCanvas(400, 500);
+
+  noLoop();
+
+}
+
+
+
+function draw() {
+
+  background(180, 220, 255);
+
+
+
+  fill(255, 224, 189);
+
+  stroke(0);
+
+  strokeWeight(2);
+
+  ellipse(width/2, 220, 160, 200);
+
+
+
+  ellipse(width/2 - 80, 220, 30, 50);
+
+  ellipse(width/2 + 80, 220, 30, 50);
+
+  
+
+  fill(20);
+
+  noStroke();
+
+  arc(width/2, 180, 170, 140, PI, 0, CHORD);
+
+  rect(width/2 - 85, 180, 170, 40);
+
+  
+
+  fill(255);
+
+  stroke(0);
+
+  strokeWeight(2);
+
+  ellipse(width/2 - 35, 220, 40, 25);
+
+  ellipse(width/2 + 35, 220, 40, 25);
+
+
+
+  fill(50, 80, 120);
+
+  ellipse(width/2 - 35, 220, 15, 15);
+
+  ellipse(width/2 + 35, 220, 15, 15);
+
+
+
+  fill(0);
+
+  ellipse(width/2 - 35, 220, 7, 7);
+
+  ellipse(width/2 + 35, 220, 7, 7);
+
+
+
+  stroke(0);
+
+  strokeWeight(5);
+
+  line(width/2 - 55, 200, width/2 - 15, 195);
+
+  line(width/2 + 15, 195, width/2 + 55, 200);
+
+
+
+  stroke(120, 90, 70);
+
+  strokeWeight(2);
+
+  line(width/2, 225, width/2, 245);
+
+
+
+  noFill();
+
+  stroke(200, 80, 80);
+
+  strokeWeight(3);
+
+  arc(width/2, 265, 50, 25, 0, PI);
+
+
+
+  fill(20);
+
+  rect(width/2 - 100, 310, 200, 200, 20);
+
+
+
+  ellipse(width/2 - 90, 310, 80, 80);
+
+  ellipse(width/2 + 90, 310, 80, 80);
+
+
+
+  fill(255);
+
+  quad(width/2 - 40, 310, width/2 + 40, 310, width/2 + 20, 370, width/2 - 20, 370); 
+
+
+
+  fill(30, 60, 130);
+
+  rect(width/2 - 10, 370, 20, 60);
+
+}
+
+    </script>
+</body>
+</html>
